@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AkuntansiRouteImport } from './routes/akuntansi'
+import { Route as InventoryRouteImport } from './routes/inventory'
+import { Route as PartnerRouteImport } from './routes/partner'
+import { Route as ProdukRouteImport } from './routes/produk'
+import { Route as PurchaseRouteImport } from './routes/purchase'
+import { Route as SalesRouteImport } from './routes/sales'
+import { Route as WebsiteRouteImport } from './routes/website'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AkuntansiRoute = AkuntansiRouteImport.update({
+  id: '/akuntansi',
+  path: '/akuntansi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventoryRoute = InventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnerRoute = PartnerRouteImport.update({
+  id: '/partner',
+  path: '/partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdukRoute = ProdukRouteImport.update({
+  id: '/produk',
+  path: '/produk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PurchaseRoute = PurchaseRouteImport.update({
+  id: '/purchase',
+  path: '/purchase',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SalesRoute = SalesRouteImport.update({
+  id: '/sales',
+  path: '/sales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebsiteRoute = WebsiteRouteImport.update({
+  id: '/website',
+  path: '/website',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/akuntansi': typeof AkuntansiRoute
+  '/inventory': typeof InventoryRoute
+  '/partner': typeof PartnerRoute
+  '/produk': typeof ProdukRoute
+  '/purchase': typeof PurchaseRoute
+  '/sales': typeof SalesRoute
+  '/website': typeof WebsiteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/akuntansi': typeof AkuntansiRoute
+  '/inventory': typeof InventoryRoute
+  '/partner': typeof PartnerRoute
+  '/produk': typeof ProdukRoute
+  '/purchase': typeof PurchaseRoute
+  '/sales': typeof SalesRoute
+  '/website': typeof WebsiteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/akuntansi': typeof AkuntansiRoute
+  '/inventory': typeof InventoryRoute
+  '/partner': typeof PartnerRoute
+  '/produk': typeof ProdukRoute
+  '/purchase': typeof PurchaseRoute
+  '/sales': typeof SalesRoute
+  '/website': typeof WebsiteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/akuntansi'
+    | '/inventory'
+    | '/partner'
+    | '/produk'
+    | '/purchase'
+    | '/sales'
+    | '/website'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/akuntansi'
+    | '/inventory'
+    | '/partner'
+    | '/produk'
+    | '/purchase'
+    | '/sales'
+    | '/website'
+  id:
+    | '__root__'
+    | '/'
+    | '/akuntansi'
+    | '/inventory'
+    | '/partner'
+    | '/produk'
+    | '/purchase'
+    | '/sales'
+    | '/website'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AkuntansiRoute: typeof AkuntansiRoute
+  InventoryRoute: typeof InventoryRoute
+  PartnerRoute: typeof PartnerRoute
+  ProdukRoute: typeof ProdukRoute
+  PurchaseRoute: typeof PurchaseRoute
+  SalesRoute: typeof SalesRoute
+  WebsiteRoute: typeof WebsiteRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/akuntansi': {
+      id: '/akuntansi'
+      path: '/akuntansi'
+      fullPath: '/akuntansi'
+      preLoaderRoute: typeof AkuntansiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventory': {
+      id: '/inventory'
+      path: '/inventory'
+      fullPath: '/inventory'
+      preLoaderRoute: typeof InventoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partner': {
+      id: '/partner'
+      path: '/partner'
+      fullPath: '/partner'
+      preLoaderRoute: typeof PartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produk': {
+      id: '/produk'
+      path: '/produk'
+      fullPath: '/produk'
+      preLoaderRoute: typeof ProdukRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/purchase': {
+      id: '/purchase'
+      path: '/purchase'
+      fullPath: '/purchase'
+      preLoaderRoute: typeof PurchaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sales': {
+      id: '/sales'
+      path: '/sales'
+      fullPath: '/sales'
+      preLoaderRoute: typeof SalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/website': {
+      id: '/website'
+      path: '/website'
+      fullPath: '/website'
+      preLoaderRoute: typeof WebsiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AkuntansiRoute: AkuntansiRoute,
+  InventoryRoute: InventoryRoute,
+  PartnerRoute: PartnerRoute,
+  ProdukRoute: ProdukRoute,
+  PurchaseRoute: PurchaseRoute,
+  SalesRoute: SalesRoute,
+  WebsiteRoute: WebsiteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
