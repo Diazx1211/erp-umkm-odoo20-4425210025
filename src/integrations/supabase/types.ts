@@ -218,7 +218,7 @@ export type Database = {
         Insert: {
           date_order?: string
           id?: number
-          name: string
+          name?: string
           origin?: string
           partner_id: number
           state?: string
@@ -368,6 +368,11 @@ export type Database = {
       confirm_purchase_order: {
         Args: { p_order_id: number }
         Returns: undefined
+      }
+      confirm_sale_order: { Args: { p_order_id: number }; Returns: undefined }
+      create_website_order: {
+        Args: { p_lines: Json; p_partner_id: number }
+        Returns: number
       }
     }
     Enums: {

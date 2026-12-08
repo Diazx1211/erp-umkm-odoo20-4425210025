@@ -12,7 +12,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
@@ -76,6 +75,15 @@ function ProdukPage() {
     onError: () => toast.error("Produk tidak bisa dihapus karena sudah dipakai di transaksi"),
   });
 
+  const togglePublish = useMutation({
+    mutationFn: async ({ id, value }: { id: number; value: boolean }) => {
+      const { error } = await supabase.from("product_product").update({ website_published: value }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => void qc.invalidateQueries({ queryKey: productsQuery.queryKey }),
+    onError: () => toast.error("Gagal mengubah status publikasi"),
+  });
+
   const openNew = () => { setEditing(null); setForm(empty); setOpen(true); };
   const openEdit = (p: Product) => {
     setEditing(p);
@@ -94,7 +102,7 @@ function ProdukPage() {
               <TableHead className="text-right">Harga Jual</TableHead>
               <TableHead className="text-right">Harga Beli</TableHead>
               <TableHead className="text-right">Stok</TableHead>
-              <TableHead>Website</TableHead>
+              <TableHead>Published di Website</TableHead>
               <TableHead className="w-24" />
             </TableRow>
           </TableHeader>
@@ -106,7 +114,12 @@ function ProdukPage() {
                 <TableCell className="text-right tabular-nums">{formatRupiah(p.list_price)}</TableCell>
                 <TableCell className="text-right tabular-nums">{formatRupiah(p.standard_price)}</TableCell>
                 <TableCell className="text-right tabular-nums">{Number(p.qty_available)}</TableCell>
-                <TableCell>{p.website_published ? <Badge>Published</Badge> : <Badge variant="secondary">Tidak</Badge>}</TableCell>
+                <TableCell>
+                  <div className="flex items-center gap-2">
+                    <Switch aria-label={`Published di Website: ${p.name}`} checked={p.website_published} disabled={togglePublish.isPending} onCheckedChange={(v) => togglePublish.mutate({ id: p.id, value: v })} />
+                    <span className="text-xs text-muted-foreground">{p.website_published ? "Published" : "Tidak"}</span>
+                  </div>
+                </TableCell>
                 <TableCell className="text-right">
                   <Button size="icon" variant="ghost" aria-label={`Ubah ${p.name}`} onClick={() => openEdit(p)}><Pencil /></Button>
                   <Button size="icon" variant="ghost" aria-label={`Hapus ${p.name}`} onClick={() => { if (confirm(`Hapus produk "${p.name}"?`)) remove.mutate(p.id); }}><Trash2 className="text-destructive" /></Button>

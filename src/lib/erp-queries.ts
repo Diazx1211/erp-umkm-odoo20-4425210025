@@ -42,3 +42,15 @@ export const pickingsQuery = queryOptions({
     return data;
   },
 });
+
+export const salesOrdersQuery = queryOptions({
+  queryKey: ["sale_order"],
+  queryFn: async () => {
+    const { data, error } = await supabase
+      .from("sale_order")
+      .select("id, name, origin, state, date_order, res_partner(name), sale_order_line(product_uom_qty, price_unit)")
+      .order("id", { ascending: false });
+    if (error) throw error;
+    return data;
+  },
+});
