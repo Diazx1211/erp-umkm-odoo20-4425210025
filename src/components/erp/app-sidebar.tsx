@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/sidebar";
 
 const modules = [
-  { title: "Dashboard", url: "/", icon: LayoutDashboard },
+  { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Website Toko", url: "/website", icon: Store },
   { title: "Sales", url: "/sales", icon: ShoppingCart },
   { title: "Purchase", url: "/purchase", icon: Truck },

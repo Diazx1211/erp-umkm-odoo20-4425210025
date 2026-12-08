@@ -19,7 +19,7 @@ type Partner = Tables<"res_partner">;
 type Form = { name: string; email: string; customer: boolean; supplier: boolean };
 const empty: Form = { name: "", email: "", customer: true, supplier: false };
 
-export const Route = createFileRoute("/partner")({
+export const Route = createFileRoute("/_authenticated/partner")({
   head: () => ({
     meta: [
       { title: "Kontak / Partner — UMKM ERP" },

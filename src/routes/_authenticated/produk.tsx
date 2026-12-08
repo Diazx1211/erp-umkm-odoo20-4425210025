@@ -20,7 +20,7 @@ type Product = Tables<"product_product">;
 type Form = { name: string; list_price: string; standard_price: string; qty_available: string; website_published: boolean };
 const empty: Form = { name: "", list_price: "0", standard_price: "0", qty_available: "0", website_published: false };
 
-export const Route = createFileRoute("/produk")({
+export const Route = createFileRoute("/_authenticated/produk")({
   head: () => ({
     meta: [
       { title: "Produk — UMKM ERP" },

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader, ComingSoon } from "@/components/erp/page-header";
 
-export const Route = createFileRoute("/website")({
+export const Route = createFileRoute("/_authenticated/website")({
   head: () => ({
     meta: [
       { title: "Website Toko — UMKM ERP" },

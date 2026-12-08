@@ -32,4 +32,4 @@ use the editor.
 ## ERP app rules
 - Data tables mirror Odoo names with bigint identity `id`; read via queryOptions in src/lib/erp-queries.ts. Why: one source of query keys for invalidation.
 - Format money only with formatRupiah (src/lib/format.ts). Why: consistent Rp1.000.000 format.
-- RLS is open to anon for now (no sign-in yet); tighten when auth is added. Why: user asked for no login in phase 1.
+- ERP tables: only signed-in users (any account) can read/write; pages live under src/routes/_authenticated/. Why: security fix; add roles if staff access must differ.
