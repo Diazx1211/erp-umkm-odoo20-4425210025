@@ -18,3 +18,27 @@ export const partnersQuery = queryOptions({
     return data;
   },
 });
+
+export const purchaseOrdersQuery = queryOptions({
+  queryKey: ["purchase_order"],
+  queryFn: async () => {
+    const { data, error } = await supabase
+      .from("purchase_order")
+      .select("id, name, state, date_order, res_partner(name), purchase_order_line(product_qty, price_unit)")
+      .order("id", { ascending: false });
+    if (error) throw error;
+    return data;
+  },
+});
+
+export const pickingsQuery = queryOptions({
+  queryKey: ["stock_picking"],
+  queryFn: async () => {
+    const { data, error } = await supabase
+      .from("stock_picking")
+      .select("id, name, picking_type, origin, state, created_at, res_partner(name), stock_move(id, product_uom_qty, state, product_product(name))")
+      .order("id", { ascending: false });
+    if (error) throw error;
+    return data;
+  },
+});

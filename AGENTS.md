@@ -33,3 +33,4 @@ use the editor.
 - Data tables mirror Odoo names with bigint identity `id`; read via queryOptions in src/lib/erp-queries.ts. Why: one source of query keys for invalidation.
 - Format money only with formatRupiah (src/lib/format.ts). Why: consistent Rp1.000.000 format.
 - ERP tables: only signed-in users (any account) can read/write; pages live under src/routes/_authenticated/. Why: security fix; add roles if staff access must differ.
+- Document numbering (P/WH/IN/WH/OUT/BILL) and PO confirmation live in Postgres (sequences, trigger, confirm_purchase_order RPC). Why: confirm must update PO, stock and bill atomically.

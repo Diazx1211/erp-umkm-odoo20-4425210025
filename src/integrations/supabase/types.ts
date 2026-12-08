@@ -116,7 +116,7 @@ export type Database = {
         Insert: {
           date_order?: string
           id?: number
-          name: string
+          name?: string
           partner_id: number
           state?: string
         }
@@ -335,7 +335,7 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: number
-          name: string
+          name?: string
           origin?: string | null
           partner_id?: number | null
           picking_type: string
@@ -365,7 +365,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      confirm_purchase_order: {
+        Args: { p_order_id: number }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
