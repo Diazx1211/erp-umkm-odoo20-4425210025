@@ -1,5 +1,7 @@
 # Roadmap
-- [x] Akuntansi: daftar faktur, Post/Bayar dengan validasi, laporan laba rugi dan kas.
-- [x] Dashboard: enam ringkasan dan grafik stok produk.
-- [x] Sepuluh pengujian otomatis lulus; pemeriksaan aplikasi berhasil; perlindungan login desktop/mobile terverifikasi.
-- [ ] Uji Post/Bayar dan tampilan Akuntansi/Dashboard setelah login — terhalang akses akun uji yang ditolak.
+- [ ] Identitas ERP BAKTI JAYA, logo, tema terang/gelap dan navigasi responsif.
+- [ ] Dashboard: ringkasan, grafik pendapatan/biaya, stok dan transaksi terbaru.
+- [ ] Website Toko: banner, gambar produk, badge stok dan keranjang.
+- [ ] Sales/Purchase/Inventory/Akuntansi: pencarian, filter, badge dan empty state.
+- [ ] Tentang: identitas dan penjelasan relasi PK-FK lima modul (NIM menunggu jawaban).
+- [ ] Uji end-to-end Purchase, Website/Sales, Akuntansi dan Dashboard; audit FK.
