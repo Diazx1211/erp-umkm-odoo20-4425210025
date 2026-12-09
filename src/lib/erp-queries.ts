@@ -1,6 +1,19 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
+export const accountMovesQuery = queryOptions({
+  queryKey: ["account_move"],
+  queryFn: async () => {
+    const { data, error } = await supabase
+      .from("account_move")
+      .select("id, name, move_type, amount_total, state, res_partner(name), sale_order(name), purchase_order(name)")
+      .in("move_type", ["out_invoice", "in_invoice"])
+      .order("id", { ascending: false });
+    if (error) throw error;
+    return data;
+  },
+});
+
 export const productsQuery = queryOptions({
   queryKey: ["product_product"],
   queryFn: async () => {

@@ -34,3 +34,5 @@ use the editor.
 - Format money only with formatRupiah (src/lib/format.ts). Why: consistent Rp1.000.000 format.
 - ERP tables: only signed-in users (any account) can read/write; pages live under src/routes/_authenticated/. Why: security fix; add roles if staff access must differ.
 - Document numbering (P/WH/IN/WH/OUT/BILL) and PO confirmation live in Postgres (sequences, trigger, confirm_purchase_order RPC). Why: confirm must update PO, stock and bill atomically.
+- Accounting totals and stock classification are shared pure functions in src/lib/accounting.ts. Why: accounting and dashboard must report identical totals and remain testable.
+- Account move status transitions are guarded by a Postgres trigger and conditional client updates. Why: payment cannot skip posting or overwrite concurrent state changes.

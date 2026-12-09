@@ -29,6 +29,13 @@
       "when": 1796730643936,
       "tag": "0003_sale_confirm_flow",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796783483649,
+      "tag": "0004_guard_account_move_transitions",
+      "breakpoints": true
     }
   ]
 }
