@@ -83,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "UMKM ERP" },
+      { title: "ERP BAKTI JAYA" },
       { name: "description", content: "ERP terintegrasi untuk UMKM: website toko, penjualan, pembelian, stok dan akuntansi." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "UMKM ERP" },
+      { property: "og:title", content: "ERP BAKTI JAYA" },
       { property: "og:description", content: "ERP terintegrasi untuk UMKM: website toko, penjualan, pembelian, stok dan akuntansi." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -98,8 +98,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -126,6 +126,8 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
+    const saved = localStorage.getItem("bakti-theme");
+    document.documentElement.classList.toggle("dark", saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches));
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       void router.invalidate();

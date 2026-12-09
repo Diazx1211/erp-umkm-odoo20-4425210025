@@ -11,9 +11,9 @@ import { formatRupiah } from "@/lib/format";
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard — UMKM ERP" },
+      { title: "Dashboard — ERP BAKTI JAYA" },
       { name: "description", content: "Pendapatan, biaya, laba bersih, pesanan dan grafik stok UMKM." },
-      { property: "og:title", content: "Dashboard — UMKM ERP" },
+      { property: "og:title", content: "Dashboard — ERP BAKTI JAYA" },
       { property: "og:description", content: "Pendapatan, biaya, laba bersih, pesanan dan grafik stok UMKM." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

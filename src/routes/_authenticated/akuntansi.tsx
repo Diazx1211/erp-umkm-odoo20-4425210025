@@ -14,9 +14,9 @@ import { formatRupiah } from "@/lib/format";
 export const Route = createFileRoute("/_authenticated/akuntansi")({
   head: () => ({
     meta: [
-      { title: "Akuntansi — UMKM ERP" },
+      { title: "Akuntansi — ERP BAKTI JAYA" },
       { name: "description", content: "Faktur pelanggan, tagihan vendor, laporan laba rugi dan kas bisnis." },
-      { property: "og:title", content: "Akuntansi — UMKM ERP" },
+      { property: "og:title", content: "Akuntansi — ERP BAKTI JAYA" },
       { property: "og:description", content: "Faktur pelanggan, tagihan vendor, laporan laba rugi dan kas bisnis." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

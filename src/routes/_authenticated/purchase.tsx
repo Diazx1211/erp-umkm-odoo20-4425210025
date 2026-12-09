@@ -18,9 +18,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 export const Route = createFileRoute("/_authenticated/purchase")({
   head: () => ({
     meta: [
-      { title: "Purchase — UMKM ERP" },
+      { title: "Purchase — ERP BAKTI JAYA" },
       { name: "description", content: "Permintaan penawaran dan pesanan pembelian ke vendor." },
-      { property: "og:title", content: "Purchase — UMKM ERP" },
+      { property: "og:title", content: "Purchase — ERP BAKTI JAYA" },
       { property: "og:description", content: "Permintaan penawaran dan pesanan pembelian ke vendor." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

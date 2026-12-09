@@ -17,9 +17,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 export const Route = createFileRoute("/_authenticated/website")({
   head: () => ({
     meta: [
-      { title: "Website Toko — UMKM ERP" },
+      { title: "Website Toko — ERP BAKTI JAYA" },
       { name: "description", content: "Etalase online produk yang dipublikasikan." },
-      { property: "og:title", content: "Website Toko — UMKM ERP" },
+      { property: "og:title", content: "Website Toko — ERP BAKTI JAYA" },
       { property: "og:description", content: "Etalase online produk yang dipublikasikan." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

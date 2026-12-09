@@ -6,7 +6,7 @@ export const accountMovesQuery = queryOptions({
   queryFn: async () => {
     const { data, error } = await supabase
       .from("account_move")
-      .select("id, name, move_type, amount_total, state, res_partner(name), sale_order(name), purchase_order(name)")
+      .select("id, name, move_type, amount_total, state, created_at, res_partner(name), sale_order(name), purchase_order(name)")
       .in("move_type", ["out_invoice", "in_invoice"])
       .order("id", { ascending: false });
     if (error) throw error;

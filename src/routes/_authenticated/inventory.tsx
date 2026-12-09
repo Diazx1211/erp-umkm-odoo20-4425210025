@@ -8,9 +8,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 export const Route = createFileRoute("/_authenticated/inventory")({
   head: () => ({
     meta: [
-      { title: "Inventory — UMKM ERP" },
+      { title: "Inventory — ERP BAKTI JAYA" },
       { name: "description", content: "Stok produk dan riwayat transfer gudang." },
-      { property: "og:title", content: "Inventory — UMKM ERP" },
+      { property: "og:title", content: "Inventory — ERP BAKTI JAYA" },
       { property: "og:description", content: "Stok produk dan riwayat transfer gudang." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

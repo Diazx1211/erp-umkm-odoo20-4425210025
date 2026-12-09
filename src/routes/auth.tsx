@@ -8,14 +8,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+import { Brand } from "@/components/erp/brand";
+import { ThemeToggle } from "@/components/erp/theme-toggle";
+
 export const Route = createFileRoute("/auth")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Masuk — UMKM ERP" },
-      { name: "description", content: "Masuk ke UMKM ERP." },
-      { property: "og:title", content: "Masuk — UMKM ERP" },
-      { property: "og:description", content: "Masuk ke UMKM ERP." },
+      { title: "Masuk — ERP BAKTI JAYA" },
+      { name: "description", content: "Masuk ke ERP BAKTI JAYA." },
+      { property: "og:title", content: "Masuk — ERP BAKTI JAYA" },
+      { property: "og:description", content: "Masuk ke ERP BAKTI JAYA." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -65,13 +68,10 @@ function AuthPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="w-full max-w-sm rounded-2xl border bg-card p-6 shadow-sm">
-        <div className="mb-6 flex items-center gap-2">
-          <div className="flex size-9 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground">U</div>
-          <div><p className="font-semibold">UMKM ERP</p><p className="text-xs text-muted-foreground">{mode === "in" ? "Masuk ke akun Anda" : "Buat akun baru"}</p></div>
-        </div>
+        <div className="mb-6 flex items-center justify-between gap-2"><Brand /><ThemeToggle /></div>
         <div className="grid gap-2">
-          <Button type="button" variant="outline" className="border-[#747775] bg-[#FFFFFF] text-[#1F1F1F] hover:bg-[#F2F2F2]" onClick={() => void social("google")}><GoogleLogo /> Continue with Google</Button>
-          <Button type="button" variant="outline" onClick={() => void social("lovable")}><LovableMark /> Continue with Lovable</Button>
+          <Button type="button" variant="outline"  onClick={() => void social("google")}><GoogleLogo /> Lanjutkan dengan Google</Button>
+          <Button type="button" variant="outline" onClick={() => void social("lovable")}><LovableMark /> Lanjutkan dengan Lovable</Button>
         </div>
         <div className="my-4 flex items-center gap-3 text-xs text-muted-foreground"><div className="h-px flex-1 bg-border" />atau<div className="h-px flex-1 bg-border" /></div>
         <form className="grid gap-3" onSubmit={submit}>
@@ -79,9 +79,9 @@ function AuthPage() {
           <div className="grid gap-1.5"><Label htmlFor="password">Kata sandi</Label><Input id="password" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
           <Button type="submit" disabled={busy}>{mode === "in" ? "Masuk" : "Daftar"}</Button>
         </form>
-        <button type="button" className="mt-4 w-full text-center text-sm text-primary hover:underline" onClick={() => setMode(mode === "in" ? "up" : "in")}>
+        <Button variant="ghost" type="button" className="mt-4 w-full text-center text-sm text-primary hover:underline" onClick={() => setMode(mode === "in" ? "up" : "in")}>
           {mode === "in" ? "Belum punya akun? Daftar" : "Sudah punya akun? Masuk"}
-        </button>
+        </Button>
       </div>
     </div>
   );

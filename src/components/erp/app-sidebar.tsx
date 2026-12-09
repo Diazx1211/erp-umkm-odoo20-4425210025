@@ -1,9 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Store, ShoppingCart, Truck, Boxes, Landmark, Users, Package } from "lucide-react";
+import { LayoutDashboard, Store, ShoppingCart, Truck, Boxes, Landmark, Users, Package, Info } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem,
 } from "@/components/ui/sidebar";
+
+import { Brand } from "@/components/erp/brand";
 
 const modules = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
@@ -34,13 +36,8 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <div className="flex items-center gap-2 px-1 py-1.5">
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary font-bold text-sidebar-primary-foreground">U</div>
-          <div className="min-w-0 group-data-[collapsible=icon]:hidden">
-            <p className="truncate text-sm font-semibold">UMKM ERP</p>
-            <p className="truncate text-xs text-sidebar-foreground/60">Terintegrasi</p>
-          </div>
-        </div>
+        <div className="px-2 py-5 group-data-[collapsible=icon]:hidden"><Brand /></div>
+        <div className="hidden py-4 group-data-[collapsible=icon]:block"><Brand compact /></div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
@@ -51,6 +48,7 @@ export function AppSidebar() {
           <SidebarGroupLabel>Master Data</SidebarGroupLabel>
           <SidebarGroupContent><SidebarMenu>{masters.map(renderItem)}</SidebarMenu></SidebarGroupContent>
         </SidebarGroup>
+        <SidebarGroup><SidebarGroupLabel>Informasi</SidebarGroupLabel><SidebarGroupContent><SidebarMenu><SidebarMenuItem><SidebarMenuButton asChild isActive={path === "/tentang"} tooltip="Tentang"><Link to="/tentang"><Info /><span>Tentang</span></Link></SidebarMenuButton></SidebarMenuItem></SidebarMenu></SidebarGroupContent></SidebarGroup>
       </SidebarContent>
     </Sidebar>
   );

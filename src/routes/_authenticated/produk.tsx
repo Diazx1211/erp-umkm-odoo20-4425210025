@@ -22,9 +22,9 @@ const empty: Form = { name: "", list_price: "0", standard_price: "0", qty_availa
 export const Route = createFileRoute("/_authenticated/produk")({
   head: () => ({
     meta: [
-      { title: "Produk — UMKM ERP" },
+      { title: "Produk — ERP BAKTI JAYA" },
       { name: "description", content: "Kelola master data produk: harga jual, harga beli, stok dan publikasi website." },
-      { property: "og:title", content: "Produk — UMKM ERP" },
+      { property: "og:title", content: "Produk — ERP BAKTI JAYA" },
       { property: "og:description", content: "Kelola master data produk." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

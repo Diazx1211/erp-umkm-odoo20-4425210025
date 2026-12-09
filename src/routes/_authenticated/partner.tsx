@@ -22,9 +22,9 @@ const empty: Form = { name: "", email: "", customer: true, supplier: false };
 export const Route = createFileRoute("/_authenticated/partner")({
   head: () => ({
     meta: [
-      { title: "Kontak / Partner — UMKM ERP" },
+      { title: "Kontak / Partner — ERP BAKTI JAYA" },
       { name: "description", content: "Kelola pelanggan dan vendor." },
-      { property: "og:title", content: "Kontak / Partner — UMKM ERP" },
+      { property: "og:title", content: "Kontak / Partner — ERP BAKTI JAYA" },
       { property: "og:description", content: "Kelola pelanggan dan vendor." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -19,6 +19,7 @@ import { Route as AuthenticatedPartnerRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedProdukRouteImport } from './routes/_authenticated/produk'
 import { Route as AuthenticatedPurchaseRouteImport } from './routes/_authenticated/purchase'
 import { Route as AuthenticatedSalesRouteImport } from './routes/_authenticated/sales'
+import { Route as AuthenticatedTentangRouteImport } from './routes/_authenticated/tentang'
 import { Route as AuthenticatedWebsiteRouteImport } from './routes/_authenticated/website'
 
 const IndexRoute = IndexRouteImport.update({
@@ -70,6 +71,11 @@ const AuthenticatedSalesRoute = AuthenticatedSalesRouteImport.update({
   path: '/sales',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedTentangRoute = AuthenticatedTentangRouteImport.update({
+  id: '/tentang',
+  path: '/tentang',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedWebsiteRoute = AuthenticatedWebsiteRouteImport.update({
   id: '/website',
   path: '/website',
@@ -86,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/produk': typeof AuthenticatedProdukRoute
   '/purchase': typeof AuthenticatedPurchaseRoute
   '/sales': typeof AuthenticatedSalesRoute
+  '/tentang': typeof AuthenticatedTentangRoute
   '/website': typeof AuthenticatedWebsiteRoute
 }
 export interface FileRoutesByTo {
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/produk': typeof AuthenticatedProdukRoute
   '/purchase': typeof AuthenticatedPurchaseRoute
   '/sales': typeof AuthenticatedSalesRoute
+  '/tentang': typeof AuthenticatedTentangRoute
   '/website': typeof AuthenticatedWebsiteRoute
 }
 export interface FileRoutesById {
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/_authenticated/produk': typeof AuthenticatedProdukRoute
   '/_authenticated/purchase': typeof AuthenticatedPurchaseRoute
   '/_authenticated/sales': typeof AuthenticatedSalesRoute
+  '/_authenticated/tentang': typeof AuthenticatedTentangRoute
   '/_authenticated/website': typeof AuthenticatedWebsiteRoute
 }
 export interface FileRouteTypes {
@@ -126,6 +135,7 @@ export interface FileRouteTypes {
     | '/produk'
     | '/purchase'
     | '/sales'
+    | '/tentang'
     | '/website'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/produk'
     | '/purchase'
     | '/sales'
+    | '/tentang'
     | '/website'
   id:
     | '__root__'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/_authenticated/produk'
     | '/_authenticated/purchase'
     | '/_authenticated/sales'
+    | '/_authenticated/tentang'
     | '/_authenticated/website'
   fileRoutesById: FileRoutesById
 }
@@ -232,6 +244,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSalesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/tentang': {
+      id: '/_authenticated/tentang'
+      path: '/tentang'
+      fullPath: '/tentang'
+      preLoaderRoute: typeof AuthenticatedTentangRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/website': {
       id: '/_authenticated/website'
       path: '/website'
@@ -250,6 +269,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProdukRoute: typeof AuthenticatedProdukRoute
   AuthenticatedPurchaseRoute: typeof AuthenticatedPurchaseRoute
   AuthenticatedSalesRoute: typeof AuthenticatedSalesRoute
+  AuthenticatedTentangRoute: typeof AuthenticatedTentangRoute
   AuthenticatedWebsiteRoute: typeof AuthenticatedWebsiteRoute
 }
 
@@ -261,6 +281,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProdukRoute: AuthenticatedProdukRoute,
   AuthenticatedPurchaseRoute: AuthenticatedPurchaseRoute,
   AuthenticatedSalesRoute: AuthenticatedSalesRoute,
+  AuthenticatedTentangRoute: AuthenticatedTentangRoute,
   AuthenticatedWebsiteRoute: AuthenticatedWebsiteRoute,
 }
 
