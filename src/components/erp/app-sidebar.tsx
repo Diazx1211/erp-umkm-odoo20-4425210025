@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Store, ShoppingCart, Truck, Boxes, Landmark, Users, Package, Info } from "lucide-react";
+import { LayoutDashboard, Store, ShoppingCart, Truck, Boxes, Landmark, Users, Package } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem,
@@ -48,7 +48,6 @@ export function AppSidebar() {
           <SidebarGroupLabel>Master Data</SidebarGroupLabel>
           <SidebarGroupContent><SidebarMenu>{masters.map(renderItem)}</SidebarMenu></SidebarGroupContent>
         </SidebarGroup>
-        <SidebarGroup><SidebarGroupLabel>Informasi</SidebarGroupLabel><SidebarGroupContent><SidebarMenu><SidebarMenuItem><SidebarMenuButton asChild isActive={path === "/tentang"} tooltip="Tentang"><Link to="/tentang"><Info /><span>Tentang</span></Link></SidebarMenuButton></SidebarMenuItem></SidebarMenu></SidebarGroupContent></SidebarGroup>
       </SidebarContent>
     </Sidebar>
   );
