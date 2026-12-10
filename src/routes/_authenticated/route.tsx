@@ -30,7 +30,7 @@ function Layout() {
           <main className="flex-1 p-4 sm:p-6 lg:p-8">
             <Outlet />
           </main>
-          <footer className="flex flex-wrap items-center justify-between gap-2 border-t px-6 py-4 text-xs text-muted-foreground"><span>ERP BAKTI JAYA · Sistem ERP Terpadu untuk UMKM</span><Link to="/toko" className="hover:text-primary">Lihat Website Toko</Link></footer>
+          <footer className="flex flex-wrap items-center justify-between gap-2 border-t px-6 py-4 text-xs text-muted-foreground"><span>ERP BAKTI JAYA · Sistem ERP Terpadu untuk UMKM</span><Link to="/website" className="hover:text-primary">Lihat Website Toko</Link></footer>
         </div>
       </div>
     </SidebarProvider>
